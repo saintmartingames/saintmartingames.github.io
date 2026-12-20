@@ -1,0 +1,284 @@
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/manrope-cyrillic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --page: #17172e;
+  --card: #2b2c4e;
+  --text: #fff8e6;
+  --accent: #b6acff;
+  --ink: #191837;
+  --line: #0a0a20;
+  --display: "Arial Black", "Avenir Next", Manrope, system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  font: 700 100%/1.3 Manrope, system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+img, svg { display: block; flex-shrink: 0; user-select: none }
+a, button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; background: none; padding: 0; border: 0 }
+a:focus-visible, button:focus-visible { outline: 3px solid #fff693; outline-offset: 5px }
+.page {
+  width: min(92%, 82rem);
+  margin: auto;
+  padding: env(safe-area-inset-top) max(0px, env(safe-area-inset-right) - 4vw)
+    max(2rem, env(safe-area-inset-bottom)) max(0px, env(safe-area-inset-left) - 4vw);
+  container-type: inline-size;
+}
+.topbar, .tools, .brand, .tools button, .cta { display: flex; align-items: center }
+.topbar {
+  justify-content: space-between;
+  gap: .75rem;
+  padding: clamp(1.1rem, 2.1cqw, 2rem) 0;
+}
+.brand {
+  font: 950 clamp(.925rem, 1.4cqw, 1.2rem)/1.02 var(--display);
+  letter-spacing: -.04em;
+  gap: clamp(.6rem, 1.2cqw, 1rem);
+  border-radius: .6rem;
+}
+.brand img { width: clamp(6.5rem, 11cqw, 8.75rem); height: auto; transition: transform .18s ease }
+.tools { gap: clamp(1rem, 2cqw, 1.85rem) }
+.tools[hidden] { display: none }
+.tools button {
+  min-height: 46px;
+  min-width: 46px;
+  justify-content: center;
+  gap: .55em;
+  font-weight: 800;
+  font-size: clamp(.9375rem, 1.35cqw, 1.125rem);
+  border-radius: 14px;
+  transition: transform .18s, color .18s, background-color .18s;
+}
+#random {
+  padding: .6em .95em;
+  border: 2px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 3px var(--line);
+}
+#random svg { width: 1.32em; transform: rotate(-12deg); transition: transform .32s ease }
+#profile svg { width: 1.45em; color: var(--accent) }
+
+/* Обложка первой игры */
+.feature {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(17rem, 29cqw, 25rem);
+  border-radius: clamp(19px, 2.2cqw, 32px);
+  border: 3px solid var(--line);
+  box-shadow: 0 6px var(--line);
+  background: #3686ef;
+}
+.sky, .god, .hero-title, .speech, .glints i { position: absolute }
+.sky { inset: 0; width: 100%; height: 100% }
+.god {
+  top: 1%;
+  right: -7.5%;
+  width: max(61%, 550px);
+  transform-origin: 50% 30%;
+  transition: transform .42s ease;
+}
+.hero-title {
+  left: 5%;
+  width: 32%;
+  inset-block: 4% 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3%;
+}
+.hero-title img { width: 100%; flex: 1; min-height: 0; object-fit: contain }
+.cta {
+  justify-content: center;
+  gap: .45em;
+  min-width: 64%;
+  min-height: 46px;
+  border: 3px solid var(--ink);
+  border-radius: 100px;
+  font: 950 clamp(1.1rem, 1.9cqw, 1.625rem)/1.2 var(--display);
+  letter-spacing: -.035em;
+  padding: .46em 1.25em .6em;
+  color: var(--ink);
+  background: linear-gradient(#ffe46c, #ffc329);
+  box-shadow: inset 0 3px #fff3a1, inset 0 -4px #f4a519, 0 4px var(--ink);
+  transition: transform .18s ease, filter .18s ease;
+}
+.cta svg { width: 1em }
+.speech {
+  display: grid;
+  place-items: center;
+  width: 26%;
+  aspect-ratio: 2;
+  top: 25%;
+  left: 36.5%;
+  padding-right: 2%;
+  text-align: center;
+  transform: rotate(-5deg);
+  color: var(--ink);
+  font: 800 clamp(.94rem, 1.88cqw, 1.55rem)/1.26 Manrope, system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+.speech svg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: #fffef7;
+  stroke: var(--ink);
+  stroke-width: 2.6px;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px var(--ink));
+}
+.glints i {
+  width: clamp(9px, 1.3cqw, 18px);
+  aspect-ratio: .64;
+  background: #fffbe6;
+  clip-path: polygon(50% 0,61% 40%,100% 50%,61% 59%,50% 100%,38% 59%,0 50%,38% 40%);
+  animation: shine 5s ease-in-out infinite;
+}
+.glints i:nth-child(1) { left: 5%; top: 36% }
+.glints i:nth-child(2) { left: 7%; top: 30%; width: .56em; animation-delay: -1s }
+.glints i:nth-child(3) { left: 56%; top: 13%; width: .8em; animation-delay: -2s }
+.glints i:nth-child(4) { left: 40%; top: 77%; width: .7em; animation-delay: -3s }
+@keyframes shine {
+  0%, 42%, 100% { transform: scale(.7) rotate(10deg); opacity: .55 }
+  66% { transform: scale(1.12) rotate(0deg); opacity: 1 }
+}
+
+/* Каталог работает и при отключённом JavaScript. */
+#all-games {
+  margin: clamp(1.9rem, 3.2cqw, 3rem) 0 clamp(1rem, 1.55cqw, 1.5rem);
+  font: 950 clamp(1.65rem, 3cqw, 2.6rem)/1.15 var(--display);
+  letter-spacing: -.045em;
+}
+.games {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8cqw, 26px);
+}
+.game {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: clamp(15px, 1.65cqw, 23px);
+  border: 2px solid var(--line);
+  box-shadow: 0 5px var(--line);
+  overflow: hidden;
+  transition: transform .2s ease, background-color .2s, box-shadow .2s;
+}
+.game img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover }
+.game span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35em;
+  border-top: 2px solid var(--line);
+  padding: .76em .85em;
+  font: 950 clamp(.98rem, 1.4cqw, 1.2rem)/1.2 var(--display);
+  letter-spacing: -.038em;
+  overflow-wrap: anywhere;
+}
+.game span::after {
+  content: "";
+  width: .62em;
+  aspect-ratio: .85;
+  flex-shrink: 0;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Личное дело */
+dialog {
+  width: min(22.5rem, 100% - 2rem);
+  padding: 0;
+  background: var(--card);
+  color: var(--text);
+  border: 3px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 6px var(--line);
+}
+dialog::backdrop { background: #0b0b25aa; backdrop-filter: blur(4px) }
+dialog form { display: grid; justify-items: center; gap: .5rem; padding: 1.7rem 1rem 2rem; text-align: center }
+dialog form svg { width: 5rem; transform: rotate(-7deg); margin-bottom: .35rem }
+#dialog-title { font-size: 1rem; color: #d8d6ed }
+#dialog-status { font: 950 clamp(1.45rem, 6vw, 2rem)/1.15 var(--display); letter-spacing: -.04em }
+dialog .cta { margin-top: 1rem; min-width: 9rem; font-size: 1.15rem }
+
+@media (hover: hover) {
+  .brand:hover img { transform: translateY(-2px) rotate(-3deg) }
+  #random:hover { background: #38385e; transform: translateY(-2px) }
+  #random:hover svg { transform: rotate(78deg) }
+  #profile:hover { color: var(--accent) }
+  .feature:hover .god { transform: scale(1.026) rotate(-1deg) }
+  .feature:hover .cta, dialog .cta:hover { transform: translateY(-2px); filter: brightness(1.08) }
+  .game:hover { transform: translateY(-5px); background: #393965; box-shadow: 0 8px var(--line) }
+  .game:hover span::after { background: #ffda47 }
+}
+.game:active, #random:active, .feature:active .cta, dialog .cta:active { transform: translateY(3px) }
+@media (max-width: 960px) {
+  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px }
+  .game span { font-size: clamp(1rem, 2.65cqw, 1.2rem) }
+  .hero-title { left: 3%; width: 34% }
+  .speech { left: 37%; width: 27% }
+  .god { width: 68%; right: -11% }
+}
+@media (max-width: 780px) {
+  .feature { height: clamp(14.5rem, 39cqw, 17rem) }
+  .god { width: 78%; right: -16% }
+  .speech { width: 28%; aspect-ratio: 1.75; left: 35.5%; font-size: 2.2cqw }
+  .glints i:nth-child(1) { left: 2% }
+  .glints i:nth-child(2) { display: none }
+}
+@media (max-width: 620px) {
+  .topbar { padding: .9rem 0 1rem }
+  .brand span, .speech { display: none }
+  .hero-title { left: 1.5%; width: 45%; bottom: 12% }
+  .hero-title .cta { font-size: 1rem; min-width: 86%; padding-inline: .75em; border-width: 2px }
+  .god { width: 99%; right: -26%; top: 2% }
+  .glints i:nth-child(1) { left: 44%; top: 27% }
+  .glints i:nth-child(3) { left: 10%; top: 14% }
+  .glints i:nth-child(4) { display: none }
+  .game span { padding: .65em .7em; font-size: clamp(.97rem, 3.65cqw, 1.1rem); letter-spacing: -.025em }
+  .game span::after { display: none }
+  .games { gap: 18px 12px }
+  #all-games { margin: 1.65rem 0 .85rem }
+  .tools { gap: .8rem }
+  .tools button { font-size: .9rem; gap: .4em }
+}
+@media (max-width: 460px) {
+  .brand img { width: clamp(5.1rem, 24cqw, 6.5rem) }
+  .feature { height: clamp(13.5rem, 62cqw, 15.5rem) }
+  .god { width: 107%; right: -30%; top: 7% }
+  .topbar { gap: .4rem }
+  #random { padding: .5em .7em }
+  .tools { gap: .6rem }
+}
+@media (max-width: 374px) {
+  #random span { display: none }
+  .game span { font-size: .89rem; padding-inline: .6em }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}

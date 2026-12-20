@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17172e">
+  <meta name="description" content="Мини-игры St. Martin Games прямо в браузере. Покажи Богу новости, проиграй в шахматы, узнай свой гороскоп, возьми отпуск на необитаемом острове или докажи, что ты человек.">
+  <title>St. Martin Games — браузерные мини-игры</title>
+  <link rel="icon" href="brand/favicon.ico" sizes="any">
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="brand/favicon.png">
+  <link rel="stylesheet" href="home/styles.css">
+  <script defer src="home/main.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <h1>
+        <a class="brand" href="index.html" aria-label="St. Martin Games — на главную" title="На главную">
+          <img src="brand/smg.svg" width="120" height="54" alt="St. Martin Games">
+          <span aria-hidden="true">St. Martin<br>Games</span>
+        </a>
+      </h1>
+      <div class="tools" hidden>
+        <button id="random" type="button" aria-label="Наугад" title="Открыть случайную игру">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" stroke-width="2.3"/>
+            <path stroke-width="3.1" stroke-linecap="round" d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1"/>
+          </svg>
+          <span>Наугад</span>
+        </button>
+        <button id="profile" type="button" aria-haspopup="dialog" aria-controls="soon">
+          <svg viewBox="0 0 26 24" fill="currentColor" aria-hidden="true">
+            <path d="M1 7q0-4 4-4h5l3 3h8q4 0 4 4v7q0 4-4 4H5q-4 0-4-4Z"/>
+            <path d="M1 10h24" stroke="var(--page)" stroke-width="2"/>
+          </svg>
+          Личное дело
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <a class="feature" href="bog-ustal/index.html" aria-label="Играть в «Бог устал»">
+        <img class="sky" src="home/sky.webp" alt="" fetchpriority="high">
+        <img class="god" src="home/reaction.webp" alt="" fetchpriority="high">
+        <div class="hero-title">
+          <img src="home/logo.webp" alt="Бог устал">
+          <span class="cta">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4 4Q4 .8 7 2.4L21 10Q23.8 12 21 14L7 21.6Q4 23.2 4 20Z"/>
+            </svg>
+            Играть
+          </span>
+        </div>
+        <p class="speech">
+          <svg viewBox="0 0 296 144" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M247 108C223 127 180 137 136 137C64 137 5 113 5 71S64 5 136 5S269 29 269 71Q269 84 260 95Q272 110 290 120Q269 119 247 108Z"/>
+          </svg>
+          <span>Я же всего<br>на минуту<br>отвернулся…</span>
+        </p>
+        <span class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </a>
+
+      <section aria-labelledby="all-games">
+        <h2 id="all-games">Все игры</h2>
+        <div class="games">
+          <a class="game" href="goroskop-dlya-printsess/index.html">
+            <img src="home/covers/goroskop-dlya-printsess.webp" width="720" height="405" alt="">
+            <span>Гороскоп для принцесс</span>
+          </a>
+          <a class="game" href="poprobuy-proigrat/index.html">
+            <img src="home/covers/poprobuy-proigrat.webp" width="720" height="405" alt="">
+            <span>Попробуй проиграть</span>
+          </a>
+          <a class="game" href="neobitaemyy-otpusk/index.html">
+            <img src="home/covers/neobitaemyy-otpusk.webp" width="720" height="405" alt="">
+            <span>Необитаемый отпуск</span>
+          </a>
+          <a class="game" href="dokazhite-chto-vy-chelovek/index.html">
+            <img src="home/covers/dokazhite-chto-vy-chelovek.webp" width="720" height="405" alt="">
+            <span>Докажите, что вы человек</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="soon" aria-labelledby="dialog-title" aria-describedby="dialog-status">
+    <form method="dialog">
+      <svg viewBox="0 0 84 70" fill="none" stroke="#171738" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true">
+        <path fill="#827bff" d="M7 56V17q0-6 6-6h20l8 9h28q6 0 6 6v32q0 6-6 6H14q-7 0-7-8Z"/>
+        <path fill="#fffbed" d="M16 20h49v35H16z" transform="rotate(-7 40 36)"/>
+        <path fill="#ffd13d" d="M7 58l5-24q1-5 6-5h57q6 0 5 6l-5 23q-1 6-7 6H13q-7 0-6-6Z"/>
+        <path d="M33 46h.1m10 0h.1m10 0h.1" stroke-width="5.6" stroke-linecap="round"/>
+      </svg>
+      <h2 id="dialog-title">Личное дело</h2>
+      <p id="dialog-status">В разработке</p>
+      <button class="cta" type="submit" autofocus>Назад</button>
+    </form>
+  </dialog>
+</body>
+</html>

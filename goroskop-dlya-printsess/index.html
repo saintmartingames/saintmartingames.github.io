@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffede7">
+  <meta name="description" content="Гороскоп для принцесс — ежедневный звёздный расклад для всех 12 знаков зодиака. Выбери свой знак, и остальные тактично подождут.">
+  <title>Гороскоп для принцесс — St. Martin Games</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="horoscope.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="St. Martin Games — на главную" title="На главную">
+        <img src="assets/smg.png" width="152" height="68" alt="St. Martin Games">
+      </a>
+      <p class="issue-line">
+        <span>Гороскоп для принцесс</span>
+      </p>
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" type="button" aria-pressed="true" aria-label="Выключить звук" title="Выключить звук">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5h4L13 5v14l-5-4.5H4Z" fill="currentColor"/>
+            <path class="sound-waves" d="M16 9c1.6 1.6 1.6 4.4 0 6m2.7-8.8c3.2 3.2 3.2 8.4 0 11.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <path class="sound-off" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="magic-open" id="magicOpen" type="button" aria-haspopup="dialog" aria-controls="magicDialog" aria-label="Что за магия? Как это работает">
+          <span class="magic-open-text">Что за магия?</span>
+          <span class="question-mark" aria-hidden="true">?</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="intro" aria-labelledby="pageTitle">
+        <div class="title-block">
+            <p class="eyebrow">
+              <svg class="eyebrow-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.55 4.7 3.3 7.45 8 8-4.7.55-7.45 3.3-8 8-.55-4.7-3.3-7.45-8-8 4.7-.55 7.45-3.3 8-8Z" fill="currentColor"/></svg>
+              <span>PRINCESS DAILY</span>
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span class="eyebrow-issue">свежий номер</span>
+            </p>
+            <h1 class="hero-title" id="pageTitle">
+              <span class="title-top">Гороскоп</span>
+              <span class="title-bottom">для <em>принцесс</em><span class="title-period">.</span>
+                <svg class="title-scribble" viewBox="0 0 300 18" aria-hidden="true">
+                  <path d="M4 10c42-8 85-9 126-5 50 4 92 8 166-1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M267 2c3 4 5 8 6 13m-2-8 5-6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h1>
+          </div>
+
+          <div class="intro-side">
+            <p class="lede">Звёзды сегодня <strong>на твоей стороне</strong>. Выбери свой знак — и узнай, что они о тебе нашептали. Остальные подождут.</p>
+
+            <div class="day-picker" role="group" aria-label="День прогноза">
+              <button class="day-arrow" id="prevDay" type="button" aria-label="Предыдущий день" title="Предыдущий день">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H3m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <label class="day-field" for="dateInput">
+                <span class="day-overline" id="dayOverline">сегодня · суббота</span>
+                <span class="day-main" id="dayMain">19 декабря 2026</span>
+                <svg class="day-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 3.2v4M16 3.2v4M3.5 10h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="dateInput" type="date" value="2026-12-19" max="2026-12-19" aria-label="Выбери дату прогноза. Доступны сегодня и прошедшие дни">
+              </label>
+              <button class="day-arrow" id="nextDay" type="button" aria-label="Следующий день" title="Завтрашний номер ещё не вышел" disabled>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="day-hint">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.55 4.7 3.3 7.45 8 8-4.7.55-7.45 3.3-8 8-.55-4.7-3.3-7.45-8-8 4.7-.55 7.45-3.3 8-8Z" fill="currentColor"/></svg>
+              Свежий номер — только сегодня. Архив — за любые прошлые дни
+            </p>
+
+            <div class="goal-card">
+              <span class="goal-label">Твоя цель</span>
+              <p>Выбрать знак.<br>Прочитать, что звёзды о тебе знают.<br><strong>И сделать вид, что так и планировала.</strong></p>
+              <span class="goal-stamp" aria-hidden="true">без регистрации</span>
+            </div>
+
+            <ul class="quick-rules" aria-label="Коротко о гороскопе">
+              <li><span class="rule-bullet" aria-hidden="true">!</span> 12 знаков на выбор</li>
+              <li><span class="rule-bullet" aria-hidden="true">★</span> Всё, что ты хотела услышать</li>
+              <li><span class="rule-bullet" aria-hidden="true">×</span> 0 нравоучений</li>
+            </ul>
+          </div>
+      </section>
+
+      <section class="wheel-zone" aria-label="Колесо знаков">
+          <div class="wheel" id="wheel">
+            <svg class="wheel-art" viewBox="0 0 800 800" aria-hidden="true">
+              <defs>
+                <radialGradient id="discGrad" cx="50%" cy="35%" r="74%">
+                  <stop offset="0" stop-color="#fff9f5"/>
+                  <stop offset=".68" stop-color="#ffe8e4"/>
+                  <stop offset="1" stop-color="#ffcbdd"/>
+                </radialGradient>
+                <pattern id="discDots" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1" fill="#2b1234" opacity=".22"/>
+                  <circle cx="11" cy="9" r=".7" fill="#2b1234" opacity=".15"/>
+                </pattern>
+              </defs>
+              <circle cx="400" cy="400" r="392" fill="url(#discGrad)" stroke="#2b1234" stroke-width="4"/>
+              <circle cx="400" cy="400" r="382" fill="url(#discDots)"/>
+              <circle cx="400" cy="400" r="382" fill="none" stroke="#2b1234" stroke-width="2"/>
+              <circle cx="400" cy="400" r="372" fill="none" stroke="#2b1234" stroke-width="2"/>
+              <circle cx="400" cy="400" r="218" fill="#ffe8e4" stroke="#2b1234" stroke-width="2.5"/>
+              <circle cx="400" cy="400" r="232" fill="none" stroke="#2b1234" stroke-width="1" stroke-dasharray="3 8" opacity=".45"/>
+              <g transform="translate(400 14)">
+                <circle r="24" fill="#ff5ca8" stroke="#2b1234" stroke-width="3"/>
+                <path d="M0-15 3.5-4.5 15 0 3.5 4.5 0 15-3.5 4.5-15 0-3.5-4.5Z" fill="#ffe05a" stroke="#2b1234" stroke-width="1.6" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            <svg class="wheel-lines" viewBox="0 0 800 800" aria-hidden="true"><g id="wheelLines"></g></svg>
+            <div class="wheel-labels" id="wheelLabels" role="group" aria-label="Двенадцать знаков зодиака"></div>
+            <div class="hub" id="hub" aria-hidden="true">
+              <div class="hub-layer hub-default">
+                <svg class="hub-crest" viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M50 2 57 34 81 13 66 43 98 50 66 57 81 87 57 66 50 98 43 66 19 87 34 57 2 50 34 43 19 13 43 34Z" fill="#ffe05a" stroke="#ffe05a" stroke-width="1" stroke-linejoin="round"/>
+                  <circle cx="50" cy="50" r="8" fill="#4d5cff"/>
+                </svg>
+                <span class="hub-kicker">12 знаков</span>
+                <strong>Выбери<br>свой</strong>
+              </div>
+              <div class="hub-layer hub-active">
+                <span class="hub-glyph" id="hubGlyph">♈</span>
+                <span class="hub-kicker">твой знак</span>
+                <strong id="hubName">Овен</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="wheel-meta">
+            <p class="wheel-caption" id="wheelCaption"><span>Нажми на свой знак — и посмотрим, что скажут звёзды</span></p>
+            <button class="random-button" id="randomButton" type="button" title="Выбрать случайный знак">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="19" cy="5" r="1.6" fill="currentColor"/></svg>
+              Выбери за меня
+            </button>
+          </div>
+      </section>
+
+      <aside class="reading" id="reading" aria-label="Твой прогноз">
+        <div class="reading-top">
+          <p class="reading-label">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.55 4.7 3.3 7.45 8 8-4.7.55-7.45 3.3-8 8-.55-4.7-3.3-7.45-8-8 4.7-.55 7.45-3.3 8-8Z" fill="currentColor"/></svg>
+            Письмо от звёзд
+          </p>
+          <span class="issue-stamp" id="issueStamp" aria-label="Дата выпуска">19.12.2026</span>
+        </div>
+
+        <div class="reading-body">
+          <div class="empty-state" id="readingEmpty">
+            <svg class="oracle-art" viewBox="0 0 320 240" aria-hidden="true">
+              <circle cx="160" cy="118" r="96" fill="#ffe05a"/>
+              <circle cx="160" cy="118" r="96" fill="none" stroke="#2b1234" stroke-width="2" stroke-dasharray="2 8"/>
+              <g transform="rotate(-7 160 120)">
+                <rect x="98" y="25" width="124" height="176" rx="13" fill="#ff5ca8" stroke="#2b1234" stroke-width="3"/>
+                <rect x="108" y="35" width="104" height="156" rx="8" fill="none" stroke="#fffaf4" stroke-width="1.5" stroke-dasharray="3 5"/>
+                <path d="M122 77 127 50 141 66 154 41 167 66 182 50 188 77Z" fill="#ffe05a" stroke="#2b1234" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M124 77h62v9h-62z" fill="#ffe05a" stroke="#2b1234" stroke-width="2.4" stroke-linejoin="round"/>
+                <text x="157" y="163" text-anchor="middle" font-size="86" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="700" fill="#fffaf4">?</text>
+                <circle cx="160" cy="50" r="5" fill="#4d5cff" stroke="#2b1234" stroke-width="1.6"/>
+              </g>
+              <path d="M46 58c.36 3.2 2.24 5.08 5.44 5.44-3.2.36-5.08 2.24-5.44 5.44-.36-3.2-2.24-5.08-5.44-5.44 3.2-.36 5.08-2.24 5.44-5.44Zm236 77c.28 2.5 1.76 3.98 4.26 4.26-2.5.28-3.98 1.76-4.26 4.26-.28-2.5-1.76-3.98-4.26-4.26 2.5-.28 3.98-1.76 4.26-4.26Z" fill="#4d5cff"/>
+              <path d="M41 202c22-13 47-16 68-6m135 8c19-12 33-12 45-5" fill="none" stroke="#2b1234" stroke-width="2" stroke-linecap="round"/>
+              <path d="M260 76c2.4-1.6 5-1.6 7.5 0" fill="none" stroke="#2b1234" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <p class="empty-kicker">пока пусто, но очень интригующе</p>
+            <h2>Что звёзды<br><em>о тебе знают?</em></h2>
+            <p class="empty-copy">Нажми на свой знак — здесь появится личный прогноз на выбранный день. Без регистрации, без нравоучений и без «звёзды советуют быть мудрее».</p>
+            <ol class="empty-steps" aria-label="Как получить прогноз">
+              <li><span>1</span>Найди на колесе свой знак</li>
+              <li><span>2</span>Нажми на него — остальные подождут</li>
+              <li><span>3</span>Сделай вид, что так и планировала</li>
+            </ol>
+          </div>
+
+          <div class="result" id="readingResult" hidden>
+            <div class="result-head">
+              <div class="result-sign">
+                <span class="result-symbol" id="resultSymbol" aria-hidden="true">♈</span>
+                <div class="result-title">
+                  <p class="result-overline">твой знак</p>
+                  <h2 id="resultName">Овен</h2>
+                  <p class="result-range" id="resultRange">21.03 — 19.04</p>
+                </div>
+              </div>
+              <span class="element-badge" data-element="fire"><span>стихия</span><strong id="resultElement">огонь</strong></span>
+            </div>
+
+            <div class="result-copy">
+              <div class="verdict-wrap">
+                <p class="salutation">Дорогая принцесса,</p>
+                <blockquote class="verdict" id="verdict"></blockquote>
+              </div>
+
+              <div class="score-row" aria-label="Звёздные показатели дня">
+                <div class="score"><span>шарм</span><strong><span id="scoreCharm">96</span><small>%</small></strong></div>
+                <div class="score"><span>драма</span><strong><span id="scoreDrama">38</span><small>%</small></strong></div>
+                <div class="score"><span>удача</span><strong><span id="scoreLuck">84</span><small>%</small></strong></div>
+              </div>
+
+              <div class="astro-notes">
+                <section class="note">
+                  <span class="note-icon note-icon--heart" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 20S4 15.2 4 9.2A4.4 4.4 0 0 1 12 6.8 4.4 4.4 0 0 1 20 9.2C20 15.2 12 20 12 20Z" fill="currentColor" stroke="#2b1234" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                  </span>
+                  <div><h3>Сердце</h3><p id="heartText"></p></div>
+                </section>
+                <section class="note">
+                  <span class="note-icon note-icon--deeds" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="14" rx="3" fill="currentColor" stroke="#2b1234" stroke-width="1.8"/><path d="M3.5 10.5h17M15.5 15h2" fill="none" stroke="#2b1234" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </span>
+                  <div><h3>Дела</h3><p id="deedText"></p></div>
+                </section>
+                <section class="note">
+                  <span class="note-icon note-icon--mirror" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.8c.7 5.8 4.4 9.5 10.2 10.2-5.8.7-9.5 4.4-10.2 10.2C11.3 17.4 7.6 13.7 1.8 13 7.6 12.3 11.3 8.6 12 2.8Z" fill="currentColor" stroke="#2b1234" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  </span>
+                  <div><h3>Зеркало</h3><p id="mirrorText"></p></div>
+                </section>
+              </div>
+
+              <div class="advice">
+                <p class="advice-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17 5.5 7l4.4 4L12 5l2.1 6L18.5 7l2 10ZM5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Совет короны
+                </p>
+                <p id="adviceText"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reading-foot">
+          <p class="reading-footnote">написано звёздами,<br>проверено короной</p>
+          <button class="share-button" id="shareButton" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Поделиться прогнозом
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Гороскоп для принцесс</span>
+      <span class="footer-sep" aria-hidden="true">✦</span>
+      <span>St. Martin Games</span>
+      <span class="footer-note">Звёзды иногда преувеличивают. Но не насчёт тебя.</span>
+    </footer>
+  </div>
+
+  <p class="sr-only" id="selectionStatus" role="status" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="magic-dialog" id="magicDialog" aria-labelledby="magicTitle">
+    <div class="magic-sheet">
+      <button class="dialog-close" id="magicCloseX" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <p class="modal-kicker">инструкция для принцесс</p>
+      <h2 id="magicTitle">Как это<br><em>работает</em></h2>
+      <div class="magic-steps">
+        <article>
+          <span class="step-number">01</span>
+          <h3>Выбери день</h3>
+          <p>Сегодня или любой прошедший день — звёзды ведут учёт только назад. Стрелки и календарь помогут.</p>
+        </article>
+        <article>
+          <span class="step-number">02</span>
+          <h3>Нажми на свой знак</h3>
+          <p>Он загорится, остальные тактично побледнеют. Ничего личного: просто в этот момент речь только о тебе.</p>
+        </article>
+        <article>
+          <span class="step-number">03</span>
+          <h3>Читай и делись</h3>
+          <p>Главный вердикт, сердце, дела и совет короны уже готовы. А завтра выйдет новый номер — с другим прогнозом.</p>
+        </article>
+      </div>
+      <p class="magic-note">Звёзды здесь — для настроения и повода улыбнуться. Это развлечение, а не руководство по жизни, финансам или отношениям. Серьёзные решения принимай сама: ты в этом явно лучше разбираешься.</p>
+      <button class="magic-cta" id="magicClose" type="button">Всё понятно, я и так знала</button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Для гороскопа нужен включённый JavaScript. Без него даже звёзды не смогут с тобой связаться.</div>
+  </noscript>
+</body>
+</html>
