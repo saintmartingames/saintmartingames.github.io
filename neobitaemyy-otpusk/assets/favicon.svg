@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-2 0 98 98" role="img" aria-labelledby="name">
+  <title id="name">St. Martin Games</title>
+  <g stroke="#17173B" stroke-linejoin="round" stroke-width="4">
+    <path fill="#4B59FF" d="M7 72 Q10 88 23 91 C49 98 80 88 81 66 Q81 57 74 51
+      C85 49 93 30 85 25 L65 23 32 42 17 70Z"/>
+    <path fill="#FFFAEF" d="M19 36 C25 25 43 18 61 18
+      C76 18 87 22 85 29 C83 38 77 44 71 41
+      C60 35 48 35 47 39 C46 44 78 40 77 61
+      C76 76 58 86 35 86 C18 86 5 80 7 72
+      C9 65 15 58 21 62 C33 69 44 69 44 65
+      C44 60 15 63 15 46 Q15 41 19 36Z"/>
+    <path fill="#FFCB12" fill-rule="evenodd" stroke-width="3.5" transform="rotate(-18 40 19)"
+      d="M4 19 a36 11.5 0 1 0 72 0 a36 11.5 0 1 0-72 0Z
+         M19 19 a21 3.8 0 1 0 42 0 a21 3.8 0 1 0-42 0Z"/>
+  </g>
+</svg>

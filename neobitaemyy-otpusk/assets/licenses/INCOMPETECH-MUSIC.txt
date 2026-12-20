@@ -1,0 +1,17 @@
+Music by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+https://creativecommons.org/licenses/by/4.0/
+
+Tracks used in «Необитаемый отпуск»:
+  Bossa Antigua      — ISRC USUAN1700069
+  Airport Lounge     — ISRC USUAN1100806
+  Lobby Time         — ISRC USUAN1600054
+  Backbay Lounge     — ISRC USUAN1700068
+  Samba Isobel       — ISRC USUAN1700071
+
+Source catalogue: https://incompetech.com/music/royalty-free/music.html
+License information: https://incompetech.com/music/royalty-free/about_copyright.html
+
+Changes: the original MP3 files were transcoded to AAC (128 kbps) with
+macOS afconvert to reduce the size of the game bundle. The music itself
+was not edited, cut or remixed.
