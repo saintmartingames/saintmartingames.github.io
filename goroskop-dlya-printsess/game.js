@@ -45,7 +45,7 @@
     scoreLuck: document.getElementById('scoreLuck'),
     heartText: document.getElementById('heartText'),
     deedText: document.getElementById('deedText'),
-    mirrorText: document.getElementById('mirrorText'),
+    shineText: document.getElementById('shineText'),
     adviceText: document.getElementById('adviceText'),
     shareButton: document.getElementById('shareButton'),
     selectionStatus: document.getElementById('selectionStatus'),
@@ -312,7 +312,7 @@
     els.scoreLuck.textContent = String(forecast.scores.luck);
     els.heartText.textContent = forecast.heart;
     els.deedText.textContent = forecast.deed;
-    els.mirrorText.textContent = forecast.mirror;
+    els.shineText.textContent = forecast.shine;
     els.adviceText.textContent = forecast.advice;
 
     els.readingEmpty.hidden = true;
@@ -602,9 +602,22 @@
     return copied;
   }
 
+  const SHARE_PAGE_URL = 'https://saintmartingames.github.io/goroskop-dlya-printsess/index.html';
+
   function getShareUrl() {
-    if (!/^https?:$/.test(window.location.protocol)) return '';
-    return window.location.href;
+    /* Ссылка в шаринге должна работать всегда — даже если игру открыли с диска
+       или с локального сервера. Берём канонический адрес страницы и добавляем
+       к нему выбранные знак и дату. */
+    const canonical = document.querySelector('link[rel="canonical"]');
+    let url;
+    try {
+      url = new URL(canonical && canonical.href ? canonical.href : SHARE_PAGE_URL);
+    } catch (_) {
+      url = new URL(SHARE_PAGE_URL);
+    }
+    if (state.signId) url.searchParams.set('sign', state.signId);
+    url.searchParams.set('date', state.dateKey);
+    return url.href;
   }
 
   function buildShareText() {
@@ -616,9 +629,10 @@
       '',
       '«' + plainText(forecast.verdict) + '»',
       '',
-      'Совет короны: ' + plainText(forecast.advice),
+      '👑 Совет короны',
+      plainText(forecast.advice),
       '',
-      'Гороскоп для принцесс'
+      '✨ Гороскоп для принцесс'
     ];
     const url = getShareUrl();
     if (url) lines.push(url);

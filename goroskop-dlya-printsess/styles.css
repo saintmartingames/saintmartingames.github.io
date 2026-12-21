@@ -1185,7 +1185,7 @@ svg { flex: none; }
 .note-icon svg { width: 17px; height: 17px; }
 .note-icon--heart { background: var(--rose); color: var(--rust); }
 .note-icon--deeds { background: var(--sun); color: var(--paper-light); }
-.note-icon--mirror { background: var(--blue-soft); color: var(--blue); }
+.note-icon--shine { background: var(--blue-soft); color: var(--blue); }
 .note h3 {
   margin: 0;
   color: var(--blue);
